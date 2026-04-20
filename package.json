@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "expo-av": "^16.0.8",
+    "expo-blur": "^55.0.14",
+    "expo-linear-gradient": "^55.0.13"
+  }
+}
