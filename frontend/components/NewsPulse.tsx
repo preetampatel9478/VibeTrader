@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
-import { BlurView } from 'expo-blur';
 
 const newsItems = [
   { id: '1', type: 'large', headline: 'Market Hits All-Time High as Tech Stocks Surge', source: 'Reuters', image: 'https://picsum.photos/seed/1/400/400' },
@@ -21,10 +20,10 @@ const NewsPulse = () => {
         {newsItems.map((item) => (
           <View key={item.id} style={[styles.tile, styles[item.type]]}>
             <Image source={{ uri: item.image }} style={styles.tileImage} />
-            <BlurView intensity={50} tint="dark" style={styles.textContainer}>
+            <View style={styles.textContainer}>
               <Text style={styles.headline}>{item.headline}</Text>
               <Text style={styles.source}>{item.source}</Text>
-            </BlurView>
+            </View>
           </View>
         ))}
       </View>
@@ -84,6 +83,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     padding: 12,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
   },
   headline: {
     color: 'white',

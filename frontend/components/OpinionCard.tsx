@@ -1,8 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Heart, MessageCircle, Share2, Bookmark } from 'lucide-react-native';
 
 type Sentiment = 'Bullish' | 'Bearish';
 
@@ -39,7 +37,7 @@ const OpinionCard = ({
         end={{ x: 1, y: 1 }}
         style={styles.gradientBorder}
       >
-        <BlurView intensity={100} tint="dark" style={styles.card}>
+        <View style={styles.card}>
           <View style={styles.topRow}>
             <Image source={{ uri: user.avatar }} style={styles.avatar} />
             <Text style={styles.username}>{user.username}</Text>
@@ -54,12 +52,12 @@ const OpinionCard = ({
             {insightTag && <Text style={styles.insightTag}>{insightTag}</Text>}
           </View>
           <View style={styles.bottomRow}>
-            <Heart color="white" size={20} />
-            <MessageCircle color="white" size={20} />
-            <Share2 color="white" size={20} />
-            <Bookmark color="white" size={20} />
+            <Text style={styles.icon}>❤️</Text>
+            <Text style={styles.icon}>💬</Text>
+            <Text style={styles.icon}>↗️</Text>
+            <Text style={styles.icon}>🔖</Text>
           </View>
-        </BlurView>
+        </View>
       </LinearGradient>
     </View>
   );
@@ -78,6 +76,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
     padding: 16,
+    backgroundColor: 'rgba(11, 15, 20, 0.8)',
   },
   topRow: {
     flexDirection: 'row',
@@ -141,6 +140,9 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     borderTopWidth: 1,
     borderTopColor: 'rgba(255, 255, 255, 0.1)',
+  },
+  icon: {
+    fontSize: 20,
   },
 });
 

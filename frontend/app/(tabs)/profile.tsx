@@ -2,7 +2,6 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView } from 'react-native';
 import { ThemedView } from '@/components/themed-view';
 import GlassButton from '@/components/GlassButton';
-import { CheckCircle } from 'lucide-react-native';
 
 const ProfileScreen = () => {
   const predictionAccuracy = 80;
@@ -17,7 +16,7 @@ const ProfileScreen = () => {
           />
           <View style={styles.usernameContainer}>
             <Text style={styles.username}>VibeTrader</Text>
-            <CheckCircle color="#3B82F6" size={24} />
+            <Text style={styles.badge}>✓</Text>
           </View>
           <View style={styles.statsContainer}>
             <View style={styles.stat}>
@@ -72,6 +71,10 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     marginRight: 8,
+  },
+  badge: {
+    color: '#3B82F6',
+    fontSize: 20,
   },
   statsContainer: {
     flexDirection: 'row',

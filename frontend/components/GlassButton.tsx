@@ -1,6 +1,5 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import { BlurView } from 'expo-blur';
 
 type GlassButtonProps = {
   onPress: () => void;
@@ -10,9 +9,7 @@ type GlassButtonProps = {
 const GlassButton = ({ onPress, title }: GlassButtonProps) => {
   return (
     <TouchableOpacity onPress={onPress} style={styles.container}>
-      <BlurView intensity={80} tint="dark" style={styles.blurView}>
-        <Text style={styles.text}>{title}</Text>
-      </BlurView>
+      <Text style={styles.text}>{title}</Text>
     </TouchableOpacity>
   );
 };
@@ -21,17 +18,16 @@ const styles = StyleSheet.create({
   container: {
     borderRadius: 20,
     overflow: 'hidden',
-  },
-  blurView: {
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: 'rgba(59, 130, 246, 0.3)',
+    borderWidth: 1,
+    borderColor: 'rgba(59, 130, 246, 0.5)',
   },
   text: {
     color: 'white',
     fontWeight: 'bold',
     fontSize: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
   },
 });
 

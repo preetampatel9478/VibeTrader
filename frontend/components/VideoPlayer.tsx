@@ -1,7 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, Image } from 'react-native';
 import { Video, ResizeMode } from 'expo-av';
-import { Heart, MessageCircle, Share2, MoreVertical } from 'lucide-react-native';
 
 type VideoPlayerProps = {
   source: any;
@@ -43,13 +42,13 @@ const VideoPlayer = ({ source, user, caption, ticker }: VideoPlayerProps) => {
           </View>
           <View style={styles.bottomRightSection}>
             <TouchableOpacity style={styles.iconContainer}>
-              <Heart size={30} color="white" />
+              <Text style={styles.videoIcon}>❤️</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconContainer}>
-              <MessageCircle size={30} color="white" />
+              <Text style={styles.videoIcon}>💬</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.iconContainer}>
-              <Share2 size={30} color="white" />
+              <Text style={styles.videoIcon}>↗️</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -73,6 +72,7 @@ const styles = StyleSheet.create({
   bottomSection: {
     flexDirection: 'row',
     padding: 16,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   bottomLeftSection: {
     flex: 4,
@@ -121,6 +121,9 @@ const styles = StyleSheet.create({
   },
   iconContainer: {
     marginBottom: 20,
+  },
+  videoIcon: {
+    fontSize: 30,
   },
 });
 
